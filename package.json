@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "python3 -m http.server 3000",
-    "build": "echo 'Static HTML ready'",
+    "build": "node -e \"const fs=require('fs'); fs.mkdirSync('dist', {recursive:true}); fs.copyFileSync('index.html', 'dist/index.html'); if(fs.existsSync('resume')) fs.cpSync('resume', 'dist/resume', {recursive:true}); console.log('Build completed: dist generated');\"",
     "lint": "echo 'Static HTML ready'"
   }
 }
